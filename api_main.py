@@ -28,12 +28,12 @@ app.add_middleware(
 )
 
 CATALOGO = [
-    {"sku": "TG-101", "nombre": "Vestido Midi Floral Primavera", "categoria": "Vestidos", "precio": 34990, "vec": [0.85, 0.70, 0.90, 0.88, 0.15]},
-    {"sku": "TG-102", "nombre": "Chaqueta Denim Oversize", "categoria": "Chaquetas", "precio": 42990, "vec": [0.75, 0.85, 0.65, 0.80, 0.20]},
-    {"sku": "TG-103", "nombre": "Botines Cuero Negro Taco Bajo", "categoria": "Calzado", "precio": 54990, "vec": [0.60, 0.90, 0.75, 0.72, 0.30]},
-    {"sku": "TG-104", "nombre": "Blusa Satín Champagne", "categoria": "Tops", "precio": 24990, "vec": [0.92, 0.50, 0.85, 0.91, 0.10]},
-    {"sku": "TG-105", "nombre": "Cartera Crossbody Minimalista", "categoria": "Accesorios", "precio": 29990, "vec": [0.70, 0.60, 0.80, 0.78, 0.25]},
-    {"sku": "TG-106", "nombre": "Jeans Wide Leg Tiro Alto", "categoria": "Pantalones", "precio": 36990, "vec": [0.88, 0.65, 0.92, 0.85, 0.12]},
+    {"sku": "TG-101", "nombre": "Sérum Ácido Hialurónico 2%", "categoria": "Sérums", "precio": 34990, "vec": [0.85, 0.70, 0.90, 0.88, 0.15]},
+    {"sku": "TG-102", "nombre": "Limpiador Facial Suave pH 5.5", "categoria": "Limpiadores", "precio": 42990, "vec": [0.75, 0.85, 0.65, 0.80, 0.20]},
+    {"sku": "TG-103", "nombre": "Protector Solar Fluido FPS 50+", "categoria": "Protección Solar", "precio": 54990, "vec": [0.60, 0.90, 0.75, 0.72, 0.30]},
+    {"sku": "TG-104", "nombre": "Crema Hidratante Ceramidas", "categoria": "Hidratantes", "precio": 24990, "vec": [0.92, 0.50, 0.85, 0.91, 0.10]},
+    {"sku": "TG-105", "nombre": "Contorno de Ojos Cafeína 5%", "categoria": "Tratamiento Ojos", "precio": 29990, "vec": [0.70, 0.60, 0.80, 0.78, 0.25]},
+    {"sku": "TG-106", "nombre": "Tónico Exfoliante AHA-BHA", "categoria": "Tónicos", "precio": 36990, "vec": [0.88, 0.65, 0.92, 0.85, 0.12]},
 ]
 
 ONNX_PATH = "recommender_girlssss.onnx"
@@ -132,9 +132,9 @@ def get_recommendations(request: Request, body: RecommendationRequest, token: st
             prob = float(np.mean(features[0][:4]))
 
         if body.afinidad_estilo >= 0.75:
-            motivo = f"Alta afinidad de estilo ({int(body.afinidad_estilo * 100)}%) en {item['categoria']}"
+            motivo = f"Alta afinidad de rutina skincare ({int(body.afinidad_estilo * 100)}%) en {item['categoria']}"
         elif body.frecuencia_compra >= 0.70:
-            motivo = "Clienta recurrente: alta probabilidad de venta cruzada"
+            motivo = "Clienta recurrente: alta probabilidad de reposición de rutina"
         else:
             motivo = f"Interés reciente detectado en {item['categoria']}"
 

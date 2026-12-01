@@ -17,7 +17,7 @@ with l:
     fr=st.slider("Frecuencia de Compra Histórica",0.0,1.0,0.82)
     tk=st.slider("Ticket Promedio Normalizado",0.0,1.0,0.70)
     vi=st.slider("Interacción en Catálogo (Clickstream)",0.0,1.0,0.90)
-    af=st.slider("Afinidad de Estilo",0.0,1.0,0.88)
+    af=st.slider("Afinidad de Tipo de Piel / Rutina",0.0,1.0,0.88)
     rc=st.slider("Recencia (Días desde última compra)",0.0,1.0,0.15)
     top_k=st.selectbox("Cantidad de Productos (Top-K)",[3,4,5],index=0)
     go=st.button("Ejecutar Recomendación en Vivo",type="primary",use_container_width=True)
