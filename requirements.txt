@@ -1,0 +1,14 @@
+fastapi==0.111.0
+uvicorn==0.30.1
+pydantic==2.7.4
+numpy==1.26.4
+scikit-learn==1.5.0
+onnxruntime==1.18.0
+skl2onnx==1.17.0
+streamlit==1.36.0
+plotly==5.22.0
+requests==2.32.3
+locust==2.29.1
+pytest==8.2.2
+httpx==0.27.0
+slowapi==0.1.9

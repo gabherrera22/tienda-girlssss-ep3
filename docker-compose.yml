@@ -1,0 +1,33 @@
+version: "3.9"
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: girlssss-broker
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: girlssss
+      RABBITMQ_DEFAULT_PASS: securepass2026
+
+  ia-api:
+    build: .
+    container_name: girlssss-ia-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - rabbitmq
+    command: >
+      sh -c "python train_export_onnx.py && uvicorn api_main:app --host 0.0.0.0 --port 8000"
+
+  ia-dashboard:
+    build: .
+    container_name: girlssss-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://ia-api:8000
+    depends_on:
+      - ia-api
+    command: >
+      sh -c "streamlit run dashboard_app.py --server.port 8501 --server.address 0.0.0.0"
