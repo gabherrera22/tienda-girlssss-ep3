@@ -1,3 +1,4 @@
+from prometheus_fastapi_instrumentator import Instrumentator
 import time
 import hashlib
 import os
@@ -163,3 +164,5 @@ def get_recommendations(request: Request, body: RecommendationRequest, token: st
 @app.get("/api/v1/events")
 def get_broker_events():
     return {"total_events": len(EVENT_LOG), "recent_events": EVENT_LOG[-10:]}
+
+Instrumentator().instrument(app).expose(app, endpoint="/metrics")
