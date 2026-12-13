@@ -1,0 +1,12 @@
+name: CI-CD Pipeline - tienda-girlssss
+on: [push]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install fastapi==0.111.0 starlette==0.37.2 httpx==0.27.0 pydantic==2.7.4 numpy==1.26.4 scikit-learn==1.5.0 onnxruntime==1.18.0 skl2onnx==1.17.0 slowapi==0.1.9 pytest==8.2.2 prometheus-fastapi-instrumentator
+      - run: python train_export_onnx.py && pytest test_suite.py -v
